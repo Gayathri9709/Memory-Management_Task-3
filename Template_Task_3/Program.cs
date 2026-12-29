@@ -153,85 +153,118 @@ internal class Program
 
     static void SeedProducts()
     {
-        // Exempel på hur du lägger till en produkt i dictionaryn:
-        // products["KAFFE"] = new Product("KAFFE", "Kaffe", 15.00m, 50);
-        //
-        // TODO:
-        // Lägg till minst 10 produkter i products-dictionaryn.
-        // Välj egna koder, namn, priser och lagersaldon.
-
+        products["KAF"] =
+            new Product ("KAF", "Kaffe", 15, 20);
+        products["TE"] =
+            new Product ("TE", "Te", 12, 25);
+        products["BUL"] =
+            new Product ("BUL", "Buller", 18, 30);
+        products["MCK"] =
+            new Product ("MCK", "Macka", 35, 15);
+        products["MJ"] =
+            new Product("MJ", "Mjölk", 25, 20);
+        products["BR"] =
+            new Product("BR", "Bröd", 30, 25);
+        products["OS"] =
+            new Product("OS", "Ost", 28, 30);
+        products["JU"] =
+            new Product("JU", "Juice", 26, 15);
+        products["SM"] =
+            new Product("SM", "Smör", 30, 15);
+        products["RI"] =
+            new Product("RI", "Rise", 50, 25);
 
     }
 
     static void PrintProducts()
     {
         Console.WriteLine("=== Produkter ===");
-
-        // TODO:
-        // Loopa igenom dictionaryn products.
-        // Skriv ut varje produkt.
-        // Räkna även ut totalt lagervärde.
-        // Lagervärde för en produkt:
-        // product.Price * product.Stock
+        decimal total = 0;
+        foreach (KeyValuePair<string, Product> entry in products)
+        {
+            Product product = entry.Value;
+            Console.WriteLine(product);
+            total += product.Price * product.Stock;
+        }
 
 
         // Fråga:
         // Varför passar Dictionary bra för ett produktregister?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine($"Totalt lagervärde: {total:C}");
+        // Svara:Dictionary ger snabb uppslagning av produkter via en unik produktkod (nyckel).
+
     }
 
     static void FindProduct()
     {
         Console.Write("Ange produktkod: ");
-        
+        string code = ReadLine.Trim().ToUpperInvariant();
+        if (products.TryGetValue(code, out Product? product))
+        {
+            Console.WriteLine(product);
+        }
+        else
+        {
+            Console.WriteLine($"Produkten hittades inte.");
+            // Svara:TryGetValue undiver keyNotFound Exception om nycklen saknas.
+        }
 
-        // TODO:
-        // Hämta produktens code
-        // Gör koden till stora bokstäver med .ToUpper()
-        // Slå upp produkten med TryGetValue
-        // Om produkten finns, skriv ut den.
-        // Om produkten saknas, skriv ett felmeddelande.
-
-        Console.WriteLine("TODO: Implementera FindProduct.");
-
-        // Fråga:
-        // Varför är TryGetValue bättre än att skriva products[code] direkt?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
-    }
 
     static void AddProduct()
     {
-        Console.WriteLine("TODO: Implementera AddProduct.");
-      
-        // TODO:
-        // Läs in produktkod.
-        // Gör produktkoden till stora bokstäver med .ToUpper().
-        // Kontrollera om koden redan finns i products — skriv felmeddelande om den gör det.
-        // Läs in namn.
-        // Läs in pris (använd InputHelpers.ReadDecimal).
-        // Läs in lagersaldo (använd InputHelpers.ReadInt).
-        // Skapa ett Product-objekt.
-        // Lägg till produkten i products-dictionaryn.
-        // Lägg till ett loggmeddelande i logMessages.
+        Console.WriteLine("Productkod: ");
+        String code = ReadLine.Trim().ToUpperInvariant();
+            if (string.IsNullOrWhiteSpace(code) || products.ContainsKey(code))
+            {
+                Console.WriteLine("Ogiltig eller redan använd productkod.");
+                return;
+            }
+            Console.Write("Namn: ");
+            string name = ReadLine.Trim();
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                Console.WriteLine("Namn krävs.");
+                return;
+            }
+            // ReadDecimal and  ReadInt are provided by the starter projects InputHelpers class.
+            decimal price = InputHelpers.ReadDecimal("Pris: ");
+            int stock = InputHelpers.ReadInt("Lagersaldo: ");
+            if (price < 0 || stock < 0)
+            {
+                Console.WriteLine("Negative värden är inte tillåtna.");
+                return;
+            }
+            Product product = new Product(code, name, price, stock);
+            products.Add(code, product);
+            logMessages.Add($"produkt tillagd: {code} ({name})");
 
-        // Fråga:
-        // Vad är nyckeln och vad är värdet i products?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
-    }
+            // Fråga:
+            // Vad är nyckeln och vad är värdet i products?
+            Console.WriteLine("Producten har lagts till.");
+            // Svara:Nyckeln är produktkoden (string) och värdet är Product-objektet.
+        }
 
-    static void ChangeStock()
+        static void ChangeStock()
     {
-        Console.WriteLine("TODO: Implementera ChangeStock.");
-        // TODO:
-        // Läs in produktkod.
-        // Slå upp produkten med TryGetValue.
-        // Läs in nytt lagersaldo från användaren.
-        // Validera
-        // Ändra produktens Stock. Validera även i product
-        // 
-        // Logga ändringen.
+        Console.WriteLine("Productkod: ");
+        string code = Console.ReadLine()?.Trim().ToUpperInvariant() ?? string.Empty;
+        if (!products.TryGetValue(code, out Product? product))
+        {
+            Console.WriteLine("Produkten hittades inte.");
+            return;
+        }
+        int newStock = InputHelpers.ReadInt("Nytt lagersaldo: ");
+        if (newStock < 0)
+        {
+            Console.WriteLine("Ogiltigt lagersaldo.");
+            return;
+        }
+        int olsdStock = product.Stock;
+        product.Stock 0 = newStock; // product should also validate its stock setter.
+        logMessages.Add($"Lagersaldo ändrat för {code}: {olsdStock} -> {newStock}");
+        Console.WriteLine("Lagersaldo uppdaterat.");
 
-    }
+        }
 
     static decimal GetPriceBad(string code)
     {
@@ -259,20 +292,15 @@ internal class Program
 
     static decimal GetPriceBetter(string code)
     {
-        // TODO:
-        // Skriv om GetPriceBad med en lokal Dictionary istället för if/else.
-        // Samma fyra produkter och priser som i GetPriceBad ska finnas.
-        // Använd TryGetValue för att slå upp priset.
-        // Returnera priset om koden finns, annars -1.
-        //
-        // Jämför sedan de två metoderna — vad händer om du behöver lägga till
-        // en femte produkt? Vilken metod är enklare att utöka?
-
-        // Fråga:
-        // Varför är Dictionary-lösningen bättre än många if/else-satser?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
-
-        return -1;
+            var prices = new Dictionary<string, decimal>
+        {
+            ["KAF"] = 15,
+            ["TE"] = 12,
+            ["BUL"] = 18,
+            ["MCK"] = 35
+        };
+            // en ny product kräver bara en ny post, inte ytterligare if/else-satser.
+            return prices.TryGetValue(code, out decimal price) ? price : -1;
     }
 
     #endregion
@@ -906,4 +934,6 @@ internal class Program
     }
 
     #endregion
-}
+    }
+    }
+
