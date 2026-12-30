@@ -533,27 +533,26 @@ internal class Program
         Console.WriteLine("=== Array-labb ===");
 
         string[] weekdays = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag"];
-
-        // TODO:
-        // Skriv ut alla veckodagar med en for-loop.
-        // Tips: använd weekdays.Length för att veta hur många element det finns.
-
-        // TODO:
-        // Skriv ut alla veckodagar med foreach.
-
-        Console.WriteLine("TODO: Implementera utskrifter i ArrayLab.");
+        for (int i = 0; i < weekdays.Length; i++)
+        {
+            Console.WriteLine(weekdays[i]);
+        }
+        foreach (string day in weekdays)
+        {
+            Console.WriteLine(day);
+        }
 
         // Fråga 1:
         // När passar en array bättre än en List?
-        Console.WriteLine("Svar 1: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 1: Array passar när antalet element är fast.");
 
         // Fråga 2:
         // Vad händer om du försöker skriva weekdays[5]?
-        Console.WriteLine("Svar 2: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 2: weekdays[5] ger ett IndexOutOfRangeException (giltiga index: 0-4)");
 
         // Fråga 3:
         // Varför måste arrayens storlek anges från början?
-        Console.WriteLine("Svar 3: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 3: En arrays längd kan inte ändras efter att den har skapats.");
     }
 
     #endregion
