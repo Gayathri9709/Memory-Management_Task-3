@@ -208,6 +208,7 @@ internal class Program
             Console.WriteLine($"Produkten hittades inte.");
             // Svara:TryGetValue undiver keyNotFound Exception om nycklen saknas.
         }
+    }
 
 
     static void AddProduct()
@@ -242,10 +243,10 @@ internal class Program
             // Vad är nyckeln och vad är värdet i products?
             Console.WriteLine("Producten har lagts till.");
             // Svara:Nyckeln är produktkoden (string) och värdet är Product-objektet.
-        }
+     }
 
         static void ChangeStock()
-    {
+         {
         Console.WriteLine("Productkod: ");
         string code = Console.ReadLine()?.Trim().ToUpperInvariant() ?? string.Empty;
         if (!products.TryGetValue(code, out Product? product))
@@ -260,7 +261,7 @@ internal class Program
             return;
         }
         int olsdStock = product.Stock;
-        product.Stock 0 = newStock; // product should also validate its stock setter.
+        product.Stock = newStock; // product should also validate its stock setter.
         logMessages.Add($"Lagersaldo ändrat för {code}: {olsdStock} -> {newStock}");
         Console.WriteLine("Lagersaldo uppdaterat.");
 
@@ -935,5 +936,5 @@ internal class Program
 
     #endregion
     }
-    }
+    
 
