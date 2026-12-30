@@ -1,4 +1,5 @@
-﻿using Template_Task_3.DemoClasses;
+﻿using System.Runtime.InteropServices;
+using Template_Task_3.DemoClasses;
 using Template_Task_3.Helpers;
 using Template_Task_3.StackAndHeap;
 
@@ -379,53 +380,70 @@ internal class Program
 
     static void SellProduct()
     {
-        // TODO:
-        // Kontrollera om customerQueue är tom — skriv meddelande om den är det.
-        // Använd Peek för att se vilken kund som står först (utan att ta bort dem).
-        // Läs in produktkod.
-        // Slå upp produkten med TryGetValue.
-        // Kontrollera att produkten finns i lager (Stock > 0).
-        // Minska produktens Stock med 1.
-        // Skapa ett Sale-objekt med produktinfo och kundens namn.
-        // Lägg Sale-objektet på saleHistory med Push.
-        // Lägg till ett loggmeddelande i logMessages.
-        //
-        // Extra:
-        // Bestäm om kunden ska tas bort från kön efter köp eller inte.
-        // Motivera ditt val i kommentar.
+        if (customerQueue.Count == 0)
+        {
+            Console.WriteLine("Ingen kund i kön.");
+            return;
+        } 
+        Customer customer = customerQueue.Peek();
+        string code = ReadLine.Trim().ToUpperInvariant();
+        if(!products.TryGetValue(code, out Product? product))
+        {
+            Console.WriteLine("Produkten hittades inte.");
+            return;
+        }
+        if (product.Stock <= 0)
+        {
+            Console.WriteLine("Produkten är slut i lager.");
+            return;
+        }
+        //Sale's constructor was not included in the uploaded files.
+        //Replace this line if your sale constructor has a different signature.
 
-        Console.WriteLine("TODO: Implementera SellProduct.");
+        Sale sale = new Sale(product.Code, product.Name, product.Price, customer.Name);
+        product.Stock--;
+        saleHistory.Push(sale);
+        logMessages.Add($"Sålde {code} till {customer.Name}");
+        Console.WriteLine($"Försäljning klar: {product.Name} till {customer.Name}");
 
-        // Fråga:
-        // Varför sparar vi försäljningar i en Stack?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        // kunden lämnas kvar i kön så att flera köp göras;
+        // använd 'Betjäna nästa kund' för att avsluta kundens tur.
+        // Stack gör det möjligt att ångra senaste försaljningen först.
     }
 
     static void UndoLastSale()
     {
-        Console.WriteLine("TODO: Implementera UndoLastSale.");
-
-        // TODO:
-        // Kontrollera om saleHistory är tom — skriv meddelande om den är det.
-        // Om den inte är tom:
-        // Använd Pop för att hämta och ta bort senaste försäljningen.
-        // Slå upp produkten i products med försäljningens ProductCode.
-        // Öka produktens Stock med 1.
-        // Logga vad som ångrades i logMessages.
+        if (saleHistory.Count == 0)
+        {
+            Console.WriteLine("Ingen försäljning att ångra.");
+            return;
+        }
+        Sale last = saleHistory.Peek();
+        if (!products.TryGetValue(last.ProductCode, out Product? product)) 
+        {
+        Console.WriteLine("Producten finns inte längre; kan inte ångra.");
+            return;
+        }
+        saleHistory.Pop();
+        product.Stock++;
+        logMessages.Add($"Ångrade försäljning: {last.ProductCode}");
 
         // Fråga:
         // Vad betyder LIFO?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine($"Ångrade senaste försäljningen: {last.ProductCode}");
+        // LIFO: Last In, First Out.
     }
 
     static void ReverseTextLab()
     {
         Console.WriteLine("=== Stack-labb: vänd text ===");
-        Console.WriteLine("TODO: Implementera ReverseTextLab.");
-
-        // TODO:
-        // Läs in en text från användaren.
-        // Skriv ut texten bakofram använd en lämplig collektion.
+        Console.WriteLine("Skriv text: ");
+        string text = ReadLine;
+        Stack<char> chars = new Stack<char>();
+        foreach (char c in text) chars.Push(c);
+        Console.WriteLine("Balänges: ");
+        while (chars.Count > 0) Console.Write(chars.Pop());
+        Console.WriteLine(); 
     }
 
     #endregion
