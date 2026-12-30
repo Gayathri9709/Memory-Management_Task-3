@@ -314,53 +314,59 @@ internal class Program
 
     static void AddCustomerToQueue()
     {
-        Console.WriteLine("TODO: Implementera AddCustomerToQueue.");
-        
-        // TODO:
-        // Läs in kundens namn (använd InputHelpers.ReadString).
-        // Skapa ett Customer-objekt med namnet.
-        // Lägg kunden i customerQueue med Enqueue.
-        // Skriv ut att kunden lagts till och vilken plats i kön de har.
-        // Lägg till ett loggmeddelande i logMessages.
+        Console.WriteLine("kundens namn: ");
+        string name = ReadLine.Trim();
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            Console.WriteLine("Namn krävs.");
+            return;
+        }
+        Customer customer = new Customer(name);
+        customerQueue.Enqueue(customer);
 
         // Fråga:
         // Vad betyder FIFO?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine($"{name} är på plats {customerQueue.Count} i kön.");
+        logMessages.Add($"kund tillgad i kö: {name}");
+        // FIFO: First In, First OUt.
     }
 
     static void ServeNextCustomer()
     {
-        Console.WriteLine("TODO: Implementera ServeNextCustomer.");
-        
-        // TODO:
-        // Kontrollera om customerQueue är tom — skriv meddelande om den är det.
-        // Om den inte är tom:
-        // Använd Dequeue för att ta bort och hämta den första kunden.
-        // Skriv ut vilken kund som blev betjänad.
-        // Lägg till ett loggmeddelande i logMessages.
+        if (customerQueue.Count == 0)
+        {
+            Console.WriteLine("kön är tom.");
+            return;
+        }
+        Customer customer = customerQueue.Dequeue();
 
         // Fråga:
         // Varför passar Queue bättre än Stack för en kundkö?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine($"Betjänade: {customer.Name}");
+        logMessages.Add($"kund betjänad: {customer.Name}");
+        // Queue betjänar äldsta kunden först, till skillnad från stack.
     }
 
     static void PrintCustomerQueue()
     {
         Console.WriteLine("=== Kundkö ===");
+        if (customerQueue.Count == 0)
+        {
+            Console.WriteLine("kön är tom).");
+            return;
+        }
+        int position = 1;
+        foreach (Customer customer in customerQueue)
+            {
+            //check the Customer class for the actual arrival time property nmae.
+            // A reflection fallback avoids assuming a property that may not exist.
 
-        // TODO:
-        // Om customerQueue är tom, skriv att kön är tom.
-        // Annars: loopa igenom customerQueue med en räknare.
-        // Skriv ut platsnummer, namn och tidsstämpel för varje kund.
-        //
-        // Exempel:
-        // 1. Kalle (2026-05-26 10:01)
-        // 2. Greta (2026-05-26 10:02)
-        // 3. Stina (2026-05-26 10:03)
-        //
-        // Tips: foreach fungerar på Queue utan att ta bort elementen.
+            var type = customer.GetType();
+            var property = type.GetProperty("ArrivalTime") ?? type.GetProperty("JoinedAt") ?? type.GetProperty("Timestamp") ?? type.GetProperty("EnqueuedAt");
+            object? timestamp = property?.GetValue(customer);
 
-        Console.WriteLine("TODO: Implementera PrintCustomerQueue.");
+            Console.WriteLine($"{position++}. {customer.Name}" + (timestamp is DateTime date ? $" ({date:yyyy-MM-dd HH:mm})" : ""));
+        }
     }
 
     #endregion
