@@ -458,16 +458,15 @@ internal class Program
     {
         Console.WriteLine("=== Logg ===");
 
-        // TODO:
-        // Om logMessages är tom, skriv "Inga loggmeddelanden finns."
-        // Annars: loopa igenom logMessages och skriv ut varje meddelande.
-
-        Console.WriteLine("TODO: Implementera PrintLog.");
-
-        // Fråga:
-        // Varför passar List bra för loggmeddelanden?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
-    }
+        if (logMessages.Count == 0)
+        {
+            Console.WriteLine("Inga loggmeddelanden finns.");
+            return;
+        }
+            foreach (string message in logMessages)
+            Console.WriteLine(message);
+            // List växer dynamist och bevarar loggmeddelandenas ordning.
+        }
 
     static void ListLab()
     {
@@ -495,25 +494,25 @@ internal class Program
         shoppingList.Remove("Smör");
         PrintListInfo(shoppingList, "Efter Remove");
 
-        // TODO:
-        // Lägg till minst 4 egna varor med en loop.
-        // Skriv ut hela listan.
+        string[] extra = { "Äpplen", "Bananer", "Ris", "kaffe" };
+        for (int i = 0; i < extra.Length; i++)
+        shoppingList.Add(extra[i]);
+        foreach (string item in shoppingList)
 
-        // Fråga 1:
-        // Vad betyder Count?
-        Console.WriteLine("Svar 1: TODO - skriv ditt svar här");
 
-        // Fråga 2:
+            // Fråga 1:
+            // Vad betyder Count?
+            // Fråga 2:
         // Vad betyder Capacity?
-        Console.WriteLine("Svar 2: TODO - skriv ditt svar här");
-
         // Fråga 3:
         // Varför ökar inte Capacity med exakt 1 varje gång?
-        Console.WriteLine("Svar 3: TODO - skriv ditt svar här");
-
         // Fråga 4:
         // Minskar Capacity automatiskt när element tas bort?
-        Console.WriteLine("Svar 4: TODO - skriv ditt svar här");
+        Console.WriteLine(item);
+        
+        // Svara: Count = antal element; Capacity = tillgängliga platser i intern array.
+        // Capacity väker i större steg för att minska omallokeringar.
+        // Remove minskar Count, men normalt inte Capacity.
     }
 
     static void PrintListInfo(List<string> list, string message)
